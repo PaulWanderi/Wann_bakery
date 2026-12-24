@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Orders | Wann Bakery</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--flour:#fbf5ea;--crust:#a85a1c;--rye:#33200f;--mute:#78624b;--line:#e6d8bf}
+body{margin:0;background:var(--flour);color:var(--rye);font:400 1rem/1.55 "Nunito Sans",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:2rem 1.25rem 4rem}
+h1,h2{font-family:"Fraunces",Georgia,serif}
+h1{font-size:2.2rem;margin:0 0 1.2rem;color:var(--crust)} h2{font-size:1.3rem;margin:2rem 0 .6rem}
+label{display:block;font-weight:700;margin-bottom:.35rem}
+input{width:100%;max-width:20rem;padding:.7rem .8rem;background:#fff;border:1.5px solid var(--line);border-radius:10px;font:inherit}
+button{font:700 .95rem inherit;border-radius:99px;cursor:pointer;padding:.5rem 1.1rem;border:1.5px solid var(--crust);background:var(--crust);color:#fff}
+button.q{background:transparent;color:var(--crust)} button.big{padding:.7rem 1.6rem;margin-top:1rem}
+.err{color:#a5304a;min-height:1.4em;margin:.6rem 0 0;font-weight:700}
+.tools{display:flex;gap:.6rem}
+.order{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:1rem 1.1rem;margin-bottom:.8rem}
+.order.cancelled{opacity:.55}
+.top{display:flex;justify-content:space-between;gap:1rem;font-weight:700}
+.order ul{margin:.5rem 0;padding-left:1.2rem} .mute{color:var(--mute)}
+.acts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
+:focus-visible{outline:3px solid var(--crust);outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Orders</h1>
+  <form id="login"><label for="pw">Admin password</label><input id="pw" type="password" autocomplete="current-password"><p class="err" id="err" role="alert"></p><button class="big">Log in</button></form>
+  <div id="panel" hidden><div class="tools"><button class="q" id="refresh" type="button">Refresh</button><button class="q" id="out" type="button">Log out</button></div><div id="list"></div></div>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const ST={new:'New',ready:'Ready',collected:'Collected',cancelled:'Cancelled'};
+const ksh=n=>'KSh '+n.toLocaleString('en');
+let pw='',timer=null;
+async function api(path,method='GET',body){
+  const r=await fetch('/api/admin/'+path,{method,headers:{Authorization:'Bearer '+pw,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(d.error||'Something went wrong.');
+  return d;
+}
+const el=(tag,text,parent,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;if(parent)parent.append(e);return e;};
+async function setStatus(o,status){ try{await api('orders/'+o.id,'PATCH',{status});load();}catch(e){alert(e.message);} }
+async function load(){
+  const rows=await api('orders'), list=$('#list'); list.replaceChildren();
+  if(!rows.length) el('p','No upcoming orders.',list);
+  let day='';
+  for(const o of rows){
+    if(o.date!==day){day=o.date;el('h2',new Date(day+'T12:00').toLocaleDateString('en',{weekday:'long',day:'numeric',month:'long'}),list);}
+    const c=el('div','',list,'order '+o.status);
+    const top=el('div','',c,'top'); el('span',`${o.time} · #${o.number}`,top); el('span',ST[o.status]||o.status,top);
+    el('div',`${o.name} · ${o.phone}`,c,'mute');
+    const ul=el('ul','',c); o.items.forEach(i=>el('li',`${i.qty} × ${i.name}`,ul));
+    el('b','Total '+ksh(o.total),c);
+    const a=el('div','',c,'acts');
+    if(o.status==='new') el('button','Mark ready',a).onclick=()=>setStatus(o,'ready');
+    if(o.status==='ready') el('button','Mark collected',a).onclick=()=>setStatus(o,'collected');
+    if(o.status==='new'||o.status==='ready'){ const x=el('button','Cancel order',a,'q'); x.onclick=()=>{ if(confirm(`Cancel order #${o.number} for ${o.name}?`)) setStatus(o,'cancelled'); }; }
+  }
+}
+$('#login').onsubmit=async e=>{
+  e.preventDefault(); pw=$('#pw').value;
+  try{await load(); $('#login').hidden=true; $('#panel').hidden=false; $('#err').textContent=''; timer=setInterval(()=>load().catch(()=>{}),60000);}
+  catch(err){pw=''; $('#err').textContent=err.message;}
+};
+$('#refresh').onclick=()=>load().catch(e=>alert(e.message));
+$('#out').onclick=()=>{clearInterval(timer);pw='';$('#pw').value='';$('#panel').hidden=true;$('#login').hidden=false;};
+</script>
+</body>
+</html>

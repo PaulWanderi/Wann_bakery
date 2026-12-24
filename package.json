@@ -1,0 +1,8 @@
+{
+  "name": "wann-bakery",
+  "version": "1.0.0",
+  "description": "Ordering website for Wann Bakery",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "express": "^4.19.2" }
+}

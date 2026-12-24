@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wann Bakery | Fresh Bread, Pastries and Cakes, Order Online</title>
+<meta name="description" content="Wann Bakery bakes fresh bread, pastries, savoury bakes and cakes every day. Browse the menu, order online and pick it up at a time that suits you.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wann Bakery">
+<meta property="og:description" content="Fresh bread, pastries and cakes. Order online and pick up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--flour:#fbf5ea;--paper:#fffdf8;--crust:#a85a1c;--crust-d:#874713;--rye:#33200f;--mute:#78624b;--line:#e6d8bf;--err:#a5304a;
+ --display:"Fraunces",Georgia,serif;--body:"Nunito Sans",system-ui,sans-serif;
+ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--flour);color:var(--rye);font:400 1rem/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit} button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--crust);outline-offset:3px}
+.pad{padding-left:clamp(1.25rem,5vw,4rem);padding-right:clamp(1.25rem,5vw,4rem)}
+.wrap{max-width:64rem;margin:0 auto}
+h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;line-height:1.1}
+h2{font-size:clamp(1.9rem,4.5vw,2.8rem);margin-bottom:.4rem}
+.sub{color:var(--mute);margin:0 0 1.4rem}
+nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-top:1.1rem;padding-bottom:1.1rem}
+.brand{display:flex;align-items:center;gap:.6rem;font:700 1.25rem var(--display);text-decoration:none;color:var(--crust)}
+nav .links{display:flex;gap:1.4rem;align-items:center}
+nav .links a{text-decoration:none;font-weight:600}
+.cnt{display:inline-block;min-width:1.4rem;padding:0 .4rem;border-radius:99px;background:var(--crust);color:#fff;font-size:.85rem;text-align:center}
+.cnt:empty{display:none}
+@media(max-width:560px){nav .links a.opt{display:none}}
+.hero{display:grid;gap:2rem;align-items:center;padding-top:clamp(1rem,4vh,3rem);padding-bottom:clamp(3rem,8vh,5rem)}
+.hero h1{font-size:clamp(3rem,10vw,5.6rem);color:var(--crust);margin-bottom:1rem}
+.hero p{font-size:1.15rem;max-width:30rem;margin:0 0 1.6rem}
+.hero img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:20px}
+@media(min-width:860px){.hero{grid-template-columns:1.1fr 1fr;gap:4rem}}
+.btn{display:inline-block;background:var(--crust);color:#fff;border:0;border-radius:99px;padding:.85rem 1.8rem;font-weight:700;text-decoration:none;cursor:pointer;transition:background .2s}
+.btn:hover{background:var(--crust-d)} .btn:disabled{opacity:.6;cursor:default}
+.cat{padding-top:clamp(2.5rem,7vh,4rem);padding-bottom:clamp(2.5rem,7vh,4rem);border-top:1px solid var(--line)}
+.split{display:grid;gap:1.6rem;align-items:start}
+.split>img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;background:#efdcbc}
+@media(min-width:820px){.split{grid-template-columns:5fr 6fr;gap:3.5rem}.cat:nth-of-type(even) .split>img{order:2}.cat:nth-of-type(even) .split{grid-template-columns:6fr 5fr}}
+.items{list-style:none;margin:0;padding:0}
+.items li{display:grid;grid-template-columns:1fr auto;gap:.15rem 1rem;padding:.95rem 0;border-bottom:1px solid var(--line);align-items:center}
+.items h3{font-size:1.2rem}.items p{margin:0;color:var(--mute);font-size:.95rem}
+.price{font-weight:700;color:var(--crust);text-align:right}
+.ctl{grid-column:2;justify-self:end;min-height:2.3rem;display:flex;align-items:center;gap:.6rem}
+.ctl button{border:1.5px solid var(--crust);background:transparent;color:var(--crust);border-radius:99px;font-weight:700;cursor:pointer;min-width:2.3rem;height:2.3rem;padding:0 .9rem}
+.ctl button:hover{background:var(--crust);color:#fff}
+.ctl span{min-width:1.2rem;text-align:center;font-weight:700}
+.ctl button:not(.add){padding:0;width:2.3rem}
+.order{background:var(--paper);border-top:1px solid var(--line);padding-top:clamp(3rem,8vh,5rem);padding-bottom:clamp(3rem,8vh,5rem)}
+.oform{display:grid;gap:2rem}
+@media(min-width:820px){.oform{grid-template-columns:1fr 1fr;gap:4rem}}
+.lines{list-style:none;margin:0;padding:0}
+.lines li{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-bottom:1px solid var(--line)}
+.total{display:flex;justify-content:space-between;font:700 1.3rem var(--display);padding-top:.8rem}
+form{display:grid;gap:1rem}
+label,.lbl{display:block;font-weight:700;font-size:.95rem;margin-bottom:.3rem}
+input{width:100%;padding:.75rem .85rem;background:#fff;border:1.5px solid var(--line);border-radius:10px}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(5rem,1fr));gap:.5rem}
+.slot{padding:.55rem 0;background:#fff;border:1.5px solid var(--line);border-radius:10px;cursor:pointer}
+.slot:hover{border-color:var(--crust)} .slot[aria-pressed="true"]{background:var(--crust);border-color:var(--crust);color:#fff}
+.note{color:var(--mute);margin:0}.err{color:var(--err);min-height:1.4em;margin:0;font-weight:600}
+.done{border:2px solid var(--crust);border-radius:16px;padding:1.4rem;background:#fff}.done h3{font-size:1.5rem;margin-bottom:.4rem}
+.visit{padding-top:clamp(3rem,8vh,5rem);padding-bottom:clamp(3rem,8vh,5rem);border-top:1px solid var(--line)}
+.visit .pics{display:grid;gap:1rem;margin-top:2rem}
+.visit img{width:100%;height:100%;min-height:12rem;max-height:20rem;object-fit:cover;border-radius:16px}
+@media(min-width:760px){.visit .pics{grid-template-columns:1fr 1fr}}
+footer{padding-top:1.5rem;padding-bottom:6rem;border-top:1px solid var(--line);color:var(--mute);font-size:.92rem}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:space-between;gap:1rem;padding:.9rem clamp(1.25rem,5vw,4rem) calc(.9rem + env(safe-area-inset-bottom,0px));background:var(--rye);color:var(--flour);text-decoration:none;font-weight:700}
+.bar[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<nav class="pad">
+  <a class="brand" href="#top"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M16 27V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><g fill="currentColor"><ellipse cx="12.5" cy="14" rx="2.2" ry="4" transform="rotate(-30 12.5 14)"/><ellipse cx="19.5" cy="14" rx="2.2" ry="4" transform="rotate(30 19.5 14)"/><ellipse cx="12.5" cy="20" rx="2.2" ry="4" transform="rotate(-30 12.5 20)"/><ellipse cx="19.5" cy="20" rx="2.2" ry="4" transform="rotate(30 19.5 20)"/><ellipse cx="16" cy="8" rx="2" ry="3.6"/></g></svg>Wann Bakery</a>
+  <div class="links"><a class="opt" href="#breads">Menu</a><a class="opt" href="#visit">Visit</a><a href="#order">Your order <span class="cnt" id="navCount"></span></a></div>
+</nav>
+
+<header class="hero pad wrap" id="top">
+  <div>
+    <h1>Wann Bakery</h1>
+    <p>Fresh bread, pastries and cakes, baked every morning. Order online and pick it up warm.</p>
+    <a class="btn" href="#breads">See the menu</a>
+  </div>
+  <img src="images/hero.jpg" alt="A bright bakery with wooden counters and glass cases of fresh bread and pastries">
+</header>
+
+<section class="cat pad" id="breads"><div class="wrap split"><img src="images/breads.jpg" alt="Loaves of crusty bread on wooden shelves" loading="lazy"><div><h2>Breads</h2><p class="sub">Crusty loaves and soft rolls, baked fresh each morning.</p><ul class="items"><li><div><h3>Sourdough loaf</h3><p>Slow-risen with a crisp crust</p></div><span class="price">KSh 450</span><div class="ctl" data-id="sourdough"></div></li><li><div><h3>Whole wheat loaf</h3><p>Soft, nutty and great for toast</p></div><span class="price">KSh 300</span><div class="ctl" data-id="wholewheat"></div></li><li><div><h3>Baguette</h3><p>Light inside, crackly outside</p></div><span class="price">KSh 200</span><div class="ctl" data-id="baguette"></div></li><li><div><h3>Dinner rolls (6)</h3><p>Soft, buttery rolls for the table</p></div><span class="price">KSh 250</span><div class="ctl" data-id="rolls"></div></li></ul></div></div></section>
+<section class="cat pad" id="pastries"><div class="wrap split"><img src="images/pastries.jpg" alt="Custard-topped pastries and cruffins on wire racks" loading="lazy"><div><h2>Pastries</h2><p class="sub">Flaky, buttery and still warm when you collect them.</p><ul class="items"><li><div><h3>Butter croissant</h3><p>Flaky and golden</p></div><span class="price">KSh 180</span><div class="ctl" data-id="croissant"></div></li><li><div><h3>Custard cruffin</h3><p>Croissant dough with vanilla custard</p></div><span class="price">KSh 280</span><div class="ctl" data-id="cruffin"></div></li><li><div><h3>Cinnamon roll</h3><p>Warm, with cream cheese icing</p></div><span class="price">KSh 250</span><div class="ctl" data-id="cinroll"></div></li><li><div><h3>Sugar doughnut</h3><p>Soft and rolled in sugar</p></div><span class="price">KSh 150</span><div class="ctl" data-id="doughnut"></div></li></ul></div></div></section>
+<section class="cat pad" id="savoury"><div class="wrap split"><img src="images/savoury.jpg" alt="Golden baked quiches on a wooden board" loading="lazy"><div><h2>Savoury bakes</h2><p class="sub">Something hearty for lunch.</p><ul class="items"><li><div><h3>Cheese and herb quiche</h3><p>A generous slice with a flaky crust</p></div><span class="price">KSh 320</span><div class="ctl" data-id="quiche"></div></li><li><div><h3>Chicken pie</h3><p>Creamy filling in a buttery crust</p></div><span class="price">KSh 280</span><div class="ctl" data-id="pie"></div></li><li><div><h3>Beef sausage roll</h3><p>Seasoned beef in puff pastry</p></div><span class="price">KSh 200</span><div class="ctl" data-id="sausage"></div></li></ul></div></div></section>
+<section class="cat pad" id="cakes"><div class="wrap split"><img src="images/cakes.jpg" alt="Strawberry cakes, mousse cups and a layered chocolate cake in a display case" loading="lazy"><div><h2>Cakes and tarts</h2><p class="sub">Made for sharing, or not.</p><ul class="items"><li><div><h3>Strawberry cream tart</h3><p>Vanilla cream and fresh strawberries</p></div><span class="price">KSh 300</span><div class="ctl" data-id="strawtart"></div></li><li><div><h3>Blueberry tart</h3><p>Custard, blueberries and a dusting of sugar</p></div><span class="price">KSh 300</span><div class="ctl" data-id="blueberry"></div></li><li><div><h3>Chocolate layer cake slice</h3><p>Rich chocolate sponge with cream</p></div><span class="price">KSh 350</span><div class="ctl" data-id="chocslice"></div></li><li><div><h3>Celebration cake (whole)</h3><p>Vanilla sponge with berries, serves about 10</p></div><span class="price">KSh 3,500</span><div class="ctl" data-id="celebration"></div></li></ul></div></div></section>
+<section class="cat pad" id="drinks"><div class="wrap split"><img src="images/drinks.jpg" alt="Three iced drinks on a table: a caramel latte, an iced matcha and an iced coffee with milk" loading="lazy"><div><h2>Drinks</h2><p class="sub">Coffee and fresh juice to go with it.</p><ul class="items"><li><div><h3>Flat white</h3><p>Double espresso with steamed milk</p></div><span class="price">KSh 250</span><div class="ctl" data-id="flatwhite"></div></li><li><div><h3>Cappuccino</h3><p>Espresso with thick milk foam</p></div><span class="price">KSh 250</span><div class="ctl" data-id="cappuccino"></div></li><li><div><h3>Hot chocolate</h3><p>Dark chocolate and steamed milk</p></div><span class="price">KSh 280</span><div class="ctl" data-id="hotchoc"></div></li><li><div><h3>Fresh orange juice</h3><p>Squeezed to order</p></div><span class="price">KSh 200</span><div class="ctl" data-id="oj"></div></li></ul></div></div></section>
+
+<section class="order pad" id="order"><div class="wrap">
+  <h2>Your order</h2>
+  <p class="sub">Choose a pickup time and pay when you collect. Open Monday to Saturday, 7am to 5pm. We need 2 hours’ notice.</p>
+  <div class="oform">
+    <div>
+      <p class="note" id="empty">Your cart is empty. Add something from the menu above.</p>
+      <ul class="lines" id="lines"></ul>
+      <div class="total" id="sum" hidden><span>Total</span><span id="total"></span></div>
+    </div>
+    <form id="orderForm" novalidate>
+      <div><label for="date">Pickup date</label><input id="date" type="date"></div>
+      <div><span class="lbl">Pickup time</span><div class="slots" id="slots" role="group" aria-label="Pickup times"></div><p class="note" id="slotNote">Pick a date to see times.</p></div>
+      <div><label for="name">Your name</label><input id="name" autocomplete="name"></div>
+      <div><label for="phone">Phone number</label><input id="phone" type="tel" autocomplete="tel"></div>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn" type="submit">Place order</button>
+    </form>
+  </div>
+  <div class="done" id="done" hidden role="status"></div>
+</div></section>
+
+<section class="visit pad" id="visit"><div class="wrap">
+  <h2>Come and visit</h2>
+  <p class="sub">Open Monday to Saturday, 7am to 5pm. Closed Sundays. Stay for a coffee or take it with you.</p>
+  <div class="pics">
+    <img src="images/counter.jpg" alt="Glass display case full of cakes and tarts" loading="lazy">
+    <img src="images/cafe.jpg" alt="Seating area and coffee counter" loading="lazy">
+  </div>
+</div></section>
+
+<footer class="pad"><div class="wrap">© 2026 Wann Bakery</div></footer>
+<a class="bar" id="bar" href="#order" hidden><span id="barText"></span><span>View order</span></a>
+
+<script>
+const MENU=[{"id": "sourdough", "name": "Sourdough loaf", "price": 450}, {"id": "wholewheat", "name": "Whole wheat loaf", "price": 300}, {"id": "baguette", "name": "Baguette", "price": 200}, {"id": "rolls", "name": "Dinner rolls (6)", "price": 250}, {"id": "croissant", "name": "Butter croissant", "price": 180}, {"id": "cruffin", "name": "Custard cruffin", "price": 280}, {"id": "cinroll", "name": "Cinnamon roll", "price": 250}, {"id": "doughnut", "name": "Sugar doughnut", "price": 150}, {"id": "quiche", "name": "Cheese and herb quiche", "price": 320}, {"id": "pie", "name": "Chicken pie", "price": 280}, {"id": "sausage", "name": "Beef sausage roll", "price": 200}, {"id": "strawtart", "name": "Strawberry cream tart", "price": 300}, {"id": "blueberry", "name": "Blueberry tart", "price": 300}, {"id": "chocslice", "name": "Chocolate layer cake slice", "price": 350}, {"id": "celebration", "name": "Celebration cake (whole)", "price": 3500}, {"id": "flatwhite", "name": "Flat white", "price": 250}, {"id": "cappuccino", "name": "Cappuccino", "price": 250}, {"id": "hotchoc", "name": "Hot chocolate", "price": 280}, {"id": "oj", "name": "Fresh orange juice", "price": 200}];
+const byId=Object.fromEntries(MENU.map(i=>[i.id,i]));
+const ksh=n=>'KSh '+n.toLocaleString('en');
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cart={}; let picked=null;
+const count=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+const total=()=>Object.entries(cart).reduce((s,[id,q])=>s+byId[id].price*q,0);
+
+function render(){
+  document.querySelectorAll('.ctl').forEach(c=>{
+    const id=c.dataset.id,q=cart[id]||0,n=byId[id].name;
+    c.innerHTML=q?`<button type="button" data-dec="${id}" aria-label="Remove one ${n}">−</button><span>${q}</span><button type="button" data-inc="${id}" aria-label="Add one ${n}">+</button>`
+      :`<button type="button" class="add" data-inc="${id}" aria-label="Add ${n} to order">Add</button>`;
+  });
+  const lines=Object.entries(cart);
+  $('#lines').innerHTML=lines.map(([id,q])=>`<li><span>${q} × ${byId[id].name}</span><b>${ksh(byId[id].price*q)}</b></li>`).join('');
+  $('#empty').hidden=lines.length>0; $('#sum').hidden=!lines.length; $('#total').textContent=ksh(total());
+  $('#bar').hidden=!lines.length;
+  $('#barText').textContent=`${count()} item${count()===1?'':'s'} · ${ksh(total())}`;
+  $('#navCount').textContent=count()||'';
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-inc],[data-dec]'); if(!b) return;
+  const id=b.dataset.inc||b.dataset.dec, q=Math.max(0,Math.min(20,(cart[id]||0)+(b.dataset.inc?1:-1)));
+  if(q) cart[id]=q; else delete cart[id];
+  render();
+  (document.querySelector(`[data-inc="${id}"]:not(.x)`)&&(cart[id]?document.querySelector(`[data-${b.dataset.inc?'inc':'dec'}="${id}"]`):document.querySelector(`[data-inc="${id}"]`))||document.body).focus();
+});
+
+const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+$('#date').min=iso(new Date());
+async function showSlots(){
+  picked=null; $('#slots').innerHTML='';
+  const v=$('#date').value;
+  if(!v){ $('#slotNote').textContent='Pick a date to see times.'; return; }
+  $('#slotNote').textContent='Checking times...';
+  try{
+    const r=await fetch('/api/slots?date='+encodeURIComponent(v)), d=await r.json();
+    if(!r.ok) throw new Error(d.error);
+    $('#slots').innerHTML=d.times.map(t=>`<button type="button" class="slot" aria-pressed="false" data-t="${t}">${t}</button>`).join('');
+    $('#slotNote').textContent=d.times.length?'':d.closed?'We are closed on Sundays. Please pick another day.':'No pickup times left on this day. Please pick another date.';
+  }catch(e){ $('#slotNote').textContent=e.message||'Could not load times. Please try again.'; }
+}
+$('#date').onchange=showSlots;
+$('#slots').onclick=e=>{
+  const b=e.target.closest('.slot'); if(!b) return;
+  document.querySelectorAll('.slot').forEach(x=>x.setAttribute('aria-pressed','false'));
+  b.setAttribute('aria-pressed','true'); picked=b.dataset.t;
+};
+$('#orderForm').onsubmit=async e=>{
+  e.preventDefault();
+  const name=$('#name').value.trim(),phone=$('#phone').value.trim(),err=m=>$('#err').textContent=m;
+  if(!count()) return err('Add at least one item to your order.');
+  if(!$('#date').value) return err('Pick a pickup date.');
+  if(!picked) return err('Pick a pickup time.');
+  if(!name) return err('Enter your name.');
+  if(phone.replace(/\D/g,'').length<9) return err('Enter a valid phone number.');
+  err('');
+  const btn=$('#orderForm .btn'); btn.disabled=true;
+  try{
+    const r=await fetch('/api/order',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({items:Object.entries(cart).map(([id,qty])=>({id,qty})),date:$('#date').value,time:picked,name,phone})});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok){ err(d.error||'Could not place the order. Please try again.'); if(r.status===409) showSlots(); return; }
+    const day=new Date($('#date').value+'T12:00').toLocaleDateString('en',{weekday:'long',day:'numeric',month:'long'});
+    $('#orderForm').hidden=true; $('#bar').hidden=true; $('#done').hidden=false;
+    $('#done').innerHTML=`<h3>Thank you, ${esc(name)}</h3><p>Order <b>#${esc(d.number)}</b> (${esc(d.items)} item${d.items===1?'':'s'}, ${ksh(d.total)}) will be ready for pickup on ${day} at ${picked}. Pay when you collect. To change or cancel, please call the bakery.</p>`;
+  }catch{ err('Could not reach the server. Please try again.'); }
+  finally{ btn.disabled=false; }
+};
+render();
+</script>
+</body>
+</html>

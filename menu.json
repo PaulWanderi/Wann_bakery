@@ -1,0 +1,97 @@
+[
+ {
+  "id": "sourdough",
+  "name": "Sourdough loaf",
+  "price": 450
+ },
+ {
+  "id": "wholewheat",
+  "name": "Whole wheat loaf",
+  "price": 300
+ },
+ {
+  "id": "baguette",
+  "name": "Baguette",
+  "price": 200
+ },
+ {
+  "id": "rolls",
+  "name": "Dinner rolls (6)",
+  "price": 250
+ },
+ {
+  "id": "croissant",
+  "name": "Butter croissant",
+  "price": 180
+ },
+ {
+  "id": "cruffin",
+  "name": "Custard cruffin",
+  "price": 280
+ },
+ {
+  "id": "cinroll",
+  "name": "Cinnamon roll",
+  "price": 250
+ },
+ {
+  "id": "doughnut",
+  "name": "Sugar doughnut",
+  "price": 150
+ },
+ {
+  "id": "quiche",
+  "name": "Cheese and herb quiche",
+  "price": 320
+ },
+ {
+  "id": "pie",
+  "name": "Chicken pie",
+  "price": 280
+ },
+ {
+  "id": "sausage",
+  "name": "Beef sausage roll",
+  "price": 200
+ },
+ {
+  "id": "strawtart",
+  "name": "Strawberry cream tart",
+  "price": 300
+ },
+ {
+  "id": "blueberry",
+  "name": "Blueberry tart",
+  "price": 300
+ },
+ {
+  "id": "chocslice",
+  "name": "Chocolate layer cake slice",
+  "price": 350
+ },
+ {
+  "id": "celebration",
+  "name": "Celebration cake (whole)",
+  "price": 3500
+ },
+ {
+  "id": "flatwhite",
+  "name": "Flat white",
+  "price": 250
+ },
+ {
+  "id": "cappuccino",
+  "name": "Cappuccino",
+  "price": 250
+ },
+ {
+  "id": "hotchoc",
+  "name": "Hot chocolate",
+  "price": 280
+ },
+ {
+  "id": "oj",
+  "name": "Fresh orange juice",
+  "price": 200
+ }
+]
